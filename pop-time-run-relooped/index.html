@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prince of Persia: Time Run Relooped | Native Windows &amp; Android Port | GMP</title>
+
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="canonical" href="https://gmpranav.github.io/pop-time-run-relooped/" />
+  <meta name="theme-color" content="#cfa736" />
+  <meta name="msapplication-TileColor" content="#0b0d13" />
+
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="Prince of Persia: Time Run Relooped | Native Windows &amp; Android Port | GMP" />
+  <meta name="description" content="Native Windows x64 and Android arm64 port of Ubisoft's mobile endless runner Prince of Persia: Time Run, rebuilding its Spark2 engine in C++20 to run the original game scripts, with soft-mods and a dedicated launcher. Bring your own copy of the game." />
+  <meta name="keywords" content="Prince of Persia, Time Run, Relooped, PC Port, Android Port, Spark2 Engine, Lua 5.1, C++20, SDL2, OpenGL, gl4es, game preservation, reverse engineering, GMP" />
+  <meta name="author" content="GMP" />
+
+  <!-- Open Graph / Social Embeds -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Prince of Persia: Time Run Relooped" />
+  <meta property="og:url" content="https://gmpranav.github.io/pop-time-run-relooped/" />
+  <meta property="og:title" content="Prince of Persia: Time Run Relooped | Native Windows &amp; Android Port" />
+  <meta property="og:description" content="Ubisoft's mobile endless runner on Windows and Android: a native C++20 reimplementation of the Spark2 engine that runs the original game scripts, fills any screen shape and adds optional soft-mods." />
+  <meta property="og:image" content="https://gmpranav.github.io/pop-time-run-relooped/social.png" />
+  <meta property="og:image:secure_url" content="https://gmpranav.github.io/pop-time-run-relooped/social.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta property="og:image:alt" content="Prince of Persia: Time Run Relooped" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Prince of Persia: Time Run Relooped | Native Windows &amp; Android Port" />
+  <meta name="twitter:description" content="Ubisoft's mobile endless runner on Windows and Android: a native C++20 reimplementation of the Spark2 engine that runs the original game scripts, fills any screen shape and adds optional soft-mods." />
+  <meta name="twitter:image" content="https://gmpranav.github.io/pop-time-run-relooped/social.png" />
+  <meta name="twitter:image:alt" content="Prince of Persia: Time Run Relooped" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Jost:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="../static/navbar.css" />
+  <script src="../static/projects-data.js"></script>
+  <script src="../static/navbar.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Reusable Navigation Bar -->
+  <gmp-navbar active="timerun"></gmp-navbar>
+
+  <!-- Dynamic Atmospheric Background -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-dot-grid"></div>
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="ambient-orb ambient-orb-3"></div>
+  </div>
+
+  <div class="page-container">
+
+    <!-- Hero Header -->
+    <header class="project-hero">
+      <div class="hero-logo-wrap">
+        <img src="logo.png"
+             alt="Prince of Persia: Time Run Relooped"
+             class="hero-logo"
+             width="1181"
+             height="276"
+             fetchpriority="high" />
+      </div>
+
+      <div class="hero-tag-badge">Native Engine Reimplementation</div>
+      <h1 class="hero-title">Prince of Persia<br/><span class="highlight">Time Run &middot; Relooped</span></h1>
+      <p class="hero-tagline">Windows &amp; Android Port &middot; Spark2 Engine in C++20 &middot; Original Game Scripts &middot; Soft-Mods System</p>
+
+      <p class="hero-summary">
+        A native Windows and Android port of <em>Prince of Persia: Time Run</em>, Ubisoft's endless runner for iOS. There is no emulator and no compatibility layer for the phone it came from: this project <strong>rebuilds Ubisoft's Spark2 engine in C++20</strong> with Lua 5.1, OpenGL and SDL2, and runs the game's own scripts on top of it. The game itself is not included: you play it with your own copy.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="#quickstart" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Setup &amp; Play</span>
+        </a>
+        <a href="#architecture" class="btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+          <span>Architecture &amp; File System</span>
+        </a>
+        <a href="https://github.com/GMPranav/pop-time-run-relooped" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span>View Source</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Key Pillars / Feature Cards -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-label">Engine Capabilities</span>
+        <h2 class="section-title">Core Engineering Highlights</h2>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="card-icon-wrap"><i class="fa-solid fa-gears"></i></div>
+          <h3>A Rebuilt Spark2 Engine</h3>
+          <p>
+            The original only ran on iOS. Its entity-component system, virtual file system, task scheduler, math library and render pipeline are reimplemented natively in <strong>C++20</strong>, as a 64-bit Windows program and an Android app.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="card-icon-wrap"><i class="fa-solid fa-scroll"></i></div>
+          <h3>Original Game Scripts</h3>
+          <p>
+            Rules, menus, levels and balance are Ubisoft's own <strong>Lua 5.1</strong> bytecode, run unmodified. Where something has to behave differently on a PC, a small class override is layered on top.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="card-icon-wrap"><i class="fa-solid fa-display"></i></div>
+          <h3>Native OpenGL Renderer</h3>
+          <p>
+            Draws the 3D world with the game's own shaders (fog, lighting, world bending, weather presets), with skeletal animation, particles, the Prince's shadow and post effects, plus MSAA up to 8x and a render scale of up to 200%.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="card-icon-wrap"><i class="fa-solid fa-expand"></i></div>
+          <h3>Fills Any Screen</h3>
+          <p>
+            Made for a tall 9:16 phone, now at home on windows and phones of other shapes: the 3D scene fills the screen (up to 16:9) and the always-visible HUD moves to its edges. Nothing is stretched.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="card-icon-wrap"><i class="fa-brands fa-android"></i></div>
+          <h3>Android Build</h3>
+          <p>
+            The same source runs on 64-bit ARM phones through SDL2 and <strong>gl4es</strong> on OpenGL ES, with touch swipes, the intro video, and its own first-run extraction and settings screen.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="card-icon-wrap"><i class="fa-solid fa-gamepad"></i></div>
+          <h3>Keyboard, Gamepad, Mouse &amp; Touch</h3>
+          <p>
+            Rebindable keys and controller buttons, with rewind on its own key. During a run the keys call the same handlers as touch swipes, so there is no input lag from emulated gestures.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="card-icon-wrap"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <h3>Soft-Mods System</h3>
+          <p>
+            Optional runtime changes that never touch the game files: all skins unlocked, parkour rings in quests, visual fixes, particle scaling on slow devices and your own character models.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="card-icon-wrap"><i class="fa-solid fa-plug-circle-xmark"></i></div>
+          <h3>Offline, With No Shop</h3>
+          <p>
+            Ads, tracking and social features are gone, energy is removed, and buying currency with money is replaced by a gem and orb exchange. The Weekly Hunt works offline and changes with your system date.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section class="section" id="architecture">
+      <div class="section-header">
+        <span class="section-label">System Internals</span>
+        <h2 class="section-title">Engine Reimplementation Architecture</h2>
+      </div>
+
+      <div class="arch-container">
+        <div class="arch-flow">
+          <div class="arch-layer arch-guest">
+            <div class="arch-layer-badge">YOUR COPY OF THE GAME</div>
+            <h4>Prince of Persia: Time Run v2.0.5</h4>
+            <div class="arch-box">
+              <code>game/data/</code>
+              <span>Lua scripts, 3D models, textures, shaders, audio &amp; video unpacked from your <code>.ipa</code></span>
+            </div>
+          </div>
+
+          <div class="arch-connector">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="7 13 12 18 17 13"></polyline><line x1="12" y1="6" x2="12" y2="18"></line></svg>
+            <span>Native Function Calls (Lua C API)</span>
+          </div>
+
+          <div class="arch-layer arch-bridges">
+            <div class="arch-layer-badge">REIMPLEMENTED ENGINE SUBSYSTEMS</div>
+            <div class="subsystems-grid">
+              <div class="subsystem-item">
+                <span class="subsystem-title">lua_host</span>
+                <span class="subsystem-desc">Runs the game scripts and offers them the engine's native functions</span>
+              </div>
+              <div class="subsystem-item">
+                <span class="subsystem-title">spark2_bridge</span>
+                <span class="subsystem-desc">Native side of the engine's global functions</span>
+              </div>
+              <div class="subsystem-item">
+                <span class="subsystem-title">renderer</span>
+                <span class="subsystem-desc">3D scenes with the game's shaders, 2D menus, screen fit and post effects</span>
+              </div>
+              <div class="subsystem-item">
+                <span class="subsystem-title">skeletal</span>
+                <span class="subsystem-desc">Decodes and blends the game's animations and skins the character meshes</span>
+              </div>
+              <div class="subsystem-item">
+                <span class="subsystem-title">particles &amp; text</span>
+                <span class="subsystem-desc">Sparks, smoke and leaves; the game's fonts turned into on-screen text</span>
+              </div>
+              <div class="subsystem-item">
+                <span class="subsystem-title">physics</span>
+                <span class="subsystem-desc">Overlap world of boxes, with ray and box tests against ramp meshes</span>
+              </div>
+              <div class="subsystem-item">
+                <span class="subsystem-title">audio</span>
+                <span class="subsystem-desc">Software mixer for music, ambience and effects, decoded on a worker thread</span>
+              </div>
+              <div class="subsystem-item">
+                <span class="subsystem-title">vfs</span>
+                <span class="subsystem-desc">Maps the engine's virtual paths onto the extracted game files and mods</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-connector">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="7 13 12 18 17 13"></polyline><line x1="12" y1="6" x2="12" y2="18"></line></svg>
+            <span>Platform Calls</span>
+          </div>
+
+          <div class="arch-layer arch-host">
+            <div class="arch-layer-badge">NATIVE PLATFORMS</div>
+            <h4>Windows x64 &amp; Android arm64</h4>
+            <div class="host-chips">
+              <span class="host-chip">SDL2 Window, Input &amp; Audio</span>
+              <span class="host-chip">OpenGL 2.1+ (Windows)</span>
+              <span class="host-chip">gl4es on OpenGL ES (Android)</span>
+              <span class="host-chip">System Video Decoding</span>
+              <span class="host-chip">XInput / Game Controllers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Virtual File System -->
+      <div class="memory-card">
+        <h3>Virtual File System Search Order</h3>
+        <p class="memory-sub">Scripts ask for files by their engine names, as if the game still lived inside the iOS app. The first folder under <code>game/data/</code> that has the file wins:</p>
+
+        <div class="memory-table-wrap">
+          <table class="memory-table">
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Folder</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><code>mods/custom_skins/</code></td>
+                <td>Your replacement models and textures (only while the Custom Skins mod is on)</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><code>CosmosOverrides</code></td>
+                <td>The game's own override scripts</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><code>extracted_PoPRunner</code></td>
+                <td>The game's main package</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Loose project files</td>
+                <td>Files shipped outside the packages</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><code>extracted_Spark2Engine</code></td>
+                <td>The engine's files</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Launcher & Configurator Showcase -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-label">User Experience</span>
+        <h2 class="section-title">Dedicated Retro Launcher &amp; Configurator</h2>
+      </div>
+
+      <div class="launcher-grid">
+        <div class="launcher-feature">
+          <div class="l-badge"><i class="fa-solid fa-bolt"></i> 1-Click Asset Extractor</div>
+          <h4>Self-Contained IPA Setup</h4>
+          <p>
+            Pick your <code>.ipa</code> or drag it onto <code>TimeRun_Launcher.exe</code>. The original App Store file works as it is, no Python, Java or other tools are needed, and a failed extraction leaves no half install behind.
+          </p>
+        </div>
+
+        <div class="launcher-feature">
+          <div class="l-badge"><i class="fa-solid fa-palette"></i> Visual Fidelity Controls</div>
+          <h4>Display Settings</h4>
+          <p>
+            Borderless fullscreen or a window of any size, VSync, a frame rate limit from 30 to 240 FPS, anti-aliasing up to <strong>MSAA 8x</strong>, a 3D render scale of 75% to 200%, and <em>Fill the window</em>.
+          </p>
+        </div>
+
+        <div class="launcher-feature">
+          <div class="l-badge"><i class="fa-solid fa-sliders"></i> Controls, Mods &amp; Sound</div>
+          <h4>Everything in One Place</h4>
+          <p>
+            Rebind the keys, switch each soft-mod on or off and set the music and effects volume. Settings are saved to <code>game/config.ini</code>; Android has a matching settings screen.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Soft Mods -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-label">Optional Changes</span>
+        <h2 class="section-title">Soft-Mods</h2>
+      </div>
+
+      <div class="controls-card">
+        <div class="memory-table-wrap">
+          <table class="memory-table">
+            <thead>
+              <tr>
+                <th>Mod</th>
+                <th>Default</th>
+                <th>What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>UnlockAllSkins</code></td>
+                <td>On</td>
+                <td>Every character skin and weapon is available from the start</td>
+              </tr>
+              <tr>
+                <td><code>QuestSweetSpotRings</code></td>
+                <td>On</td>
+                <td>Quest runs show where the parkour moves are, as the endless run does</td>
+              </tr>
+              <tr>
+                <td><code>DahakaLightningDepth</code></td>
+                <td>On</td>
+                <td>Home screen: the lightning comes out of the Dahaka's hand and follows it</td>
+              </tr>
+              <tr>
+                <td><code>CarpetFollowsFeet</code></td>
+                <td>On</td>
+                <td>Carpet ride: the carpet stays under the rider's feet</td>
+              </tr>
+              <tr>
+                <td><code>AdaptiveParticles</code></td>
+                <td>On</td>
+                <td>Fewer ambient leaves and embers when the device is too slow</td>
+              </tr>
+              <tr>
+                <td><code>CustomSkins</code></td>
+                <td>Off</td>
+                <td>Your own character models and textures, made with the included skin tool</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="status-note">
+          Mods only change what the running game does and shows: switching one off gives you your real progress back. Details are in the
+          <a href="https://github.com/GMPranav/pop-time-run-relooped/blob/main/docs/MODS.md" target="_blank" rel="noopener noreferrer">soft-mods guide</a>, and the model and texture workflow in the
+          <a href="https://github.com/GMPranav/pop-time-run-relooped/blob/main/docs/SKIN_TOOL.md" target="_blank" rel="noopener noreferrer">skin tool guide</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Controls Table -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-label">Input Layout</span>
+        <h2 class="section-title">Default Controls Scheme</h2>
+      </div>
+
+      <div class="controls-card">
+        <div class="table-actions">
+          <input type="search" id="controlSearch" class="filter-input" placeholder="Search controls (e.g., Jump, Rewind, D-Pad)..." aria-label="Search controls" />
+          <span class="controls-hint">Keys can be changed in the Launcher; keys and buttons in <code>game/config.ini</code></span>
+        </div>
+
+        <div class="memory-table-wrap">
+          <table class="memory-table controls-table" id="controlsTable">
+            <thead>
+              <tr>
+                <th>Action</th>
+                <th>Keyboard Default</th>
+                <th>Gamepad Default</th>
+                <th>Mouse / Touch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Switch Lane Left</strong></td>
+                <td><span class="key-cap">A</span> or <span class="key-cap">&larr;</span></td>
+                <td>D-Pad Left</td>
+                <td>Swipe left</td>
+              </tr>
+              <tr>
+                <td><strong>Switch Lane Right</strong></td>
+                <td><span class="key-cap">D</span> or <span class="key-cap">&rarr;</span></td>
+                <td>D-Pad Right</td>
+                <td>Swipe right</td>
+              </tr>
+              <tr>
+                <td><strong>Jump / Vault</strong></td>
+                <td><span class="key-cap">W</span> or <span class="key-cap">&uarr;</span> or <span class="key-cap">Space</span></td>
+                <td>D-Pad Up / <span class="btn-cap btn-a">A Button</span></td>
+                <td>Swipe up</td>
+              </tr>
+              <tr>
+                <td><strong>Slide / Roll</strong></td>
+                <td><span class="key-cap">S</span> or <span class="key-cap">&darr;</span> or <span class="key-cap">Left Shift</span></td>
+                <td>D-Pad Down / <span class="btn-cap btn-b">B Button</span></td>
+                <td>Swipe down</td>
+              </tr>
+              <tr>
+                <td><strong>Rewind Time</strong></td>
+                <td><span class="key-cap">R</span></td>
+                <td><span class="btn-cap btn-x">X Button</span></td>
+                <td>Tap the rewind button</td>
+              </tr>
+              <tr>
+                <td><strong>Fly (Carpet Ride)</strong></td>
+                <td>Hold <span class="key-cap">Space</span></td>
+                <td>Hold <span class="btn-cap btn-a">A Button</span></td>
+                <td>Hold the screen</td>
+              </tr>
+              <tr>
+                <td><strong>Pause (During a Run)</strong></td>
+                <td><span class="key-cap">P</span></td>
+                <td>Start Button</td>
+                <td>Tap the pause button</td>
+              </tr>
+              <tr>
+                <td><strong>Back</strong></td>
+                <td><span class="key-cap">Escape</span> (<span class="key-cap">Shift</span> + <span class="key-cap">Escape</span> quits)</td>
+                <td>Back Button</td>
+                <td>On-screen buttons</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quickstart / How to Play -->
+    <section class="section" id="quickstart">
+      <div class="section-header">
+        <span class="section-label">Getting Started</span>
+        <h2 class="section-title">Setup &amp; Installation Guide</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Requirements</h3>
+          <p>
+            - 64-bit Windows with OpenGL 2.1 or newer, or a 64-bit ARM phone with Android 8.0 or newer<br>
+            - On Windows "N" editions, the <em>Media Feature Pack</em><br>
+            - About 500 MB of free space for the game data<br>
+            - Your own iOS <code>.ipa</code> of <em>Prince of Persia: Time Run</em> <strong>v2.0.5</strong>
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Windows</h3>
+          <p>
+            Download the Windows x64 <code>.zip</code> from <a href="https://github.com/GMPranav/pop-time-run-relooped/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a> and unpack it into a folder you can write to. Start <code>TimeRun_Launcher.exe</code>, click <strong>Extract Game Assets</strong>, choose your <code>.ipa</code>, then launch the game.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Android</h3>
+          <p>
+            Install the arm64 <code>.apk</code> from <a href="https://github.com/GMPranav/pop-time-run-relooped/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>. On its first start the app asks for your <code>.ipa</code>, extracts it and restarts into the game. For settings, long-press the app icon and choose <strong>Settings</strong>.
+          </p>
+        </div>
+      </div>
+
+      <p class="status-note">
+        <strong>Current state:</strong> menus, shop, quest runs, the 3D scenes, animation and sound are playable. The physics is a simplified replacement of the original engine's, controller sticks are not read yet, and Android has been tested on one phone so far. See
+        <a href="https://github.com/GMPranav/pop-time-run-relooped/blob/main/docs/STATUS.md" target="_blank" rel="noopener noreferrer">what works</a>, or
+        <a href="https://github.com/GMPranav/pop-time-run-relooped/blob/main/SETUP.md" target="_blank" rel="noopener noreferrer">build it from source</a>.
+      </p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="project-footer">
+      <div>
+        <a href="https://github.com/GMPranav/pop-time-run-relooped" target="_blank" rel="noopener noreferrer">Prince of Persia: Time Run Relooped on GitHub</a>
+      </div>
+      <p class="footer-note">
+        This is an unofficial, non-commercial fan preservation and compatibility project, not affiliated with or endorsed by Ubisoft Entertainment or Jordan Mechner. The game is not distributed; all original assets, artwork and trademarks belong to their respective owners. The project's own source code is licensed under GPL-3.0.
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    // Simple filter for controls table
+    const searchInput = document.getElementById("controlSearch");
+    const controlsTable = document.getElementById("controlsTable");
+    if (searchInput && controlsTable) {
+      searchInput.addEventListener("input", (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        const rows = controlsTable.querySelectorAll("tbody tr");
+        rows.forEach((row) => {
+          const text = row.textContent.toLowerCase();
+          row.style.display = text.includes(query) ? "" : "none";
+        });
+      });
+    }
+  </script>
+
+</body>
+
+</html>

@@ -62,6 +62,24 @@
       sitemap: { changefreq: "weekly", priority: "0.9" }
     },
     {
+      id: "timerun",
+      title: "PoP: Time Run Relooped",
+      navTitle: "Time Run Relooped",
+      url: "pop-time-run-relooped/",
+      category: "pop",
+      featured: true,
+      featuredNav: false,
+      icon: "fa-solid fa-hourglass-half",
+      shortDesc: "Prince of Persia: Time Run Relooped (PC & Android Port)",
+      description: "Native Windows x64 and Android arm64 port of Ubisoft's endless runner Prince of Persia: Time Run, rebuilding its Spark2 engine in C++20 to run the original game scripts, with OpenGL rendering, any-screen support, runtime soft-mods, and a retro launcher.",
+      actionText: "Explore Relooped",
+      tags: [
+        "prince of persia", "time run", "relooped", "endless runner", "pc port", "android", "spark2",
+        "lua", "c++", "opengl", "gl4es", "sdl2", "launcher", "soft-mods", "game preservation", "reverse engineering"
+      ],
+      sitemap: { changefreq: "weekly", priority: "0.9" }
+    },
+    {
       id: "tas",
       title: "Tool-Assisted Speedruns",
       navTitle: "TAS Archive",
