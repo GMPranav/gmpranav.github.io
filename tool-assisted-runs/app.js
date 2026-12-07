@@ -1,5 +1,6 @@
 import { tasProfileData } from "./data.js";
 import { parseMarkup } from "./markup.js";
+import { runHero } from "./hero.js";
 
 const BASE_PATH = "/tool-assisted-runs/";
 
@@ -22,20 +23,37 @@ function scrollToRow(row) {
     }, 80);
 }
 
-function renderBio() {
-    var bioEl = document.getElementById("bio");
-    if (bioEl && tasProfileData.profile.bio) {
-        bioEl.textContent = tasProfileData.profile.bio;
+var hubTitle = "GMP's Tool-Assisted Speedruns"; // must match the hub <title> in scripts/generate-runs.js
+
+// Heading, intro and tab title follow the expanded run; with nothing expanded they show the hub text.
+function syncHero() {
+    var active = null;
+    for (const ctrl of rowControllers.values()) {
+        if (ctrl.isExpanded()) { active = ctrl.record; break; }
     }
 
-    var handleEl = document.getElementById("handle");
-    if (handleEl && tasProfileData.profile.handle) {
-        handleEl.textContent = tasProfileData.profile.handle;
-    }
+    var hero = active
+        ? runHero(active)
+        : {
+            handle: tasProfileData.profile.handle,
+            hobby: tasProfileData.profile.hobby,
+            bio: tasProfileData.profile.bio,
+            title: hubTitle
+        };
 
-    var hobbyEl = document.getElementById("hobby");
-    if (hobbyEl && tasProfileData.profile.hobby) {
-        hobbyEl.textContent = tasProfileData.profile.hobby;
+    var els = { handle: "handle", hobby: "hobby", bio: "bio" };
+    for (var key in els) {
+        var el = document.getElementById(els[key]);
+        if (el && hero[key]) el.textContent = hero[key];
+    }
+    if (hero.title) document.title = hero.title;
+
+    // Breadcrumb's last item names the expanded run; hidden when nothing is expanded.
+    var crumb = document.querySelector('[data-crumb="current"]');
+    var crumbSep = document.querySelector('[data-crumb="sep"]');
+    if (crumb && crumbSep) {
+        if (active) crumb.textContent = hero.crumb;
+        crumb.hidden = crumbSep.hidden = !active;
     }
 }
 
@@ -260,6 +278,7 @@ function setupRowController(record, row, existingNotesHandle = null) {
         nh.row.hidden = false;
         row.classList.add("is-expanded");
         nh.loadNotes();
+        syncHero();
 
         if (updateUrl) {
             const targetUrl = BASE_PATH + record.slug + "/";
@@ -279,6 +298,7 @@ function setupRowController(record, row, existingNotesHandle = null) {
             notesHandle.row.hidden = true;
         }
         row.classList.remove("is-expanded");
+        syncHero();
 
         if (updateUrl) {
             if (window.location.pathname !== BASE_PATH) {
@@ -393,8 +413,8 @@ function renderOrHydrateTable() {
 }
 
 function init() {
-    renderBio();
     renderOrHydrateTable();
+    syncHero();
 
     // Browser Back/Forward navigation
     window.addEventListener("popstate", function (e) {

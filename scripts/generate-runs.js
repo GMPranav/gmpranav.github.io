@@ -4,6 +4,7 @@ import { fileURLToPath } from "url";
 import { createRequire } from "module";
 import { tasProfileData } from "../tool-assisted-runs/data.js";
 import { parseMarkup } from "../tool-assisted-runs/markup.js";
+import { runHero } from "../tool-assisted-runs/hero.js";
 
 const require = createRequire(import.meta.url);
 const { PROJECTS } = require("../static/projects-data.js");
@@ -177,7 +178,8 @@ function buildJsonLd(record) {
 
 function generateRunPageHtml(currentRecord, allRecords, notesHtmlMap) {
     const slug = currentRecord.slug;
-    const pageTitle = `[TAS] ${currentRecord.game} (${currentRecord.platform}) - ${currentRecord.branch} in ${currentRecord.time} by GMP`;
+    const hero = runHero(currentRecord);
+    const pageTitle = hero.title;
     const metaDesc = `Tool-Assisted Speedrun (TAS) of ${currentRecord.game} for ${currentRecord.platform} in ${currentRecord.time} (${currentRecord.branch}) by GMP. Watch the official encode, audio commentary, download ${currentRecord.inputFile ? currentRecord.inputFile.label : 'movie'} input file, and read technical glitch breakdowns.`;
     const canonicalUrl = `https://gmpranav.github.io/tool-assisted-runs/${slug}/`;
     const jsonLd = buildJsonLd(currentRecord);
@@ -253,14 +255,14 @@ ${jsonLd}
                 <a href="/">Home</a>
                 <span class="sep">/</span>
                 <a href="/tool-assisted-runs/">Tool-Assisted Speedruns</a>
-                <span class="sep">/</span>
-                <span>${escapeHtml(currentRecord.game)} (${escapeHtml(currentRecord.branch)})</span>
+                <span class="sep" data-crumb="sep">/</span>
+                <span data-crumb="current">${escapeHtml(hero.crumb)}</span>
             </nav>
         </div>
         <div class="wrap hero-grid">
             <div>
-                <h1><span id="handle">GMP</span> - <span id="hobby">Tool-Assisted Speedruns</span></h1>
-                <p class="bio" id="bio">${escapeHtml(tasProfileData.profile.bio)}</p>
+                <h1><span id="handle">${escapeHtml(hero.handle)}</span> - <span id="hobby">${escapeHtml(hero.hobby)}</span></h1>
+                <p class="bio" id="bio">${escapeHtml(hero.bio)}</p>
             </div>
         </div>
     </header>
