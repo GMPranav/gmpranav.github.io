@@ -403,7 +403,7 @@ body {
   flex-wrap: wrap;
 }
 
-.copy-url-btn, .download-asl-btn {
+.view-asl-btn {
   display: inline-flex;
   align-items: center;
   padding: 0.55rem 1rem;
@@ -413,26 +413,13 @@ body {
   text-decoration: none;
   cursor: pointer;
   transition: all 0.2s ease;
-}
-
-.copy-url-btn {
   background: rgba(207, 167, 54, 0.12);
   border: 1px solid rgba(207, 167, 54, 0.35);
   color: var(--sand-bright);
 }
 
-.copy-url-btn:hover {
+.view-asl-btn:hover {
   background: rgba(207, 167, 54, 0.22);
-}
-
-.download-asl-btn {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--border-subtle);
-  color: #fff;
-}
-
-.download-asl-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
 }
 
 .meta-pills-row {
@@ -480,39 +467,43 @@ body {
   color: var(--parchment);
 }
 
-.code-preview-box {
-  background: rgba(0, 0, 0, 0.5);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-}
-
-.code-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.55rem 1rem;
-  background: rgba(255, 255, 255, 0.03);
-  border-bottom: 1px solid var(--border-subtle);
-  font-size: 0.82rem;
-  color: var(--text-dim);
-}
-
-.code-lang {
-  font-family: var(--font-mono);
-  color: var(--sand);
-}
-
-.code-preview-box pre {
-  padding: 1rem;
-  overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 0.86rem;
-  line-height: 1.5;
-  color: var(--sand-bright);
-}
-
 /* Guide Steps */
+.guide-subheading {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 0.35rem;
+}
+
+.guide-intro {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.game-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.game-table th,
+.game-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.game-table th {
+  color: #fff;
+}
+
+.game-table td {
+  color: var(--text-muted);
+}
+
 .guide-steps-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));

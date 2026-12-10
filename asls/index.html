@@ -11,15 +11,15 @@
 
   <!-- Primary Meta Tags -->
   <meta name="title" content="LiveSplit Auto Splitters (ASLs) | GMP" />
-  <meta name="description" content="Collection of LiveSplit Auto Splitter (.asl) scripts by GMP for Raji: An Ancient Epic, Prince of Persia Apple II, Cell Machine, and DOSBox-X IGT." />
-  <meta name="keywords" content="LiveSplit, ASL, Auto Splitter, Speedrunning, Raji An Ancient Epic, Prince of Persia Apple II, Cell Machine, DOSBox-X IGT, GMP" />
+  <meta name="description" content="Collection of LiveSplit Auto Splitter (.asl) scripts by GMP for Raji: An Ancient Epic, the Prince of Persia series, Cell Machine, Game Inside a Game, and DOSBox-X IGT." />
+  <meta name="keywords" content="LiveSplit, ASL, Auto Splitter, Speedrunning, Raji An Ancient Epic, Prince of Persia, Cell Machine, Game Inside a Game, DOSBox-X IGT, GMP" />
   <meta name="author" content="GMP" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://gmpranav.github.io/asls/" />
   <meta property="og:title" content="LiveSplit Auto Splitters (ASLs) | GMP" />
-  <meta property="og:description" content="Automated speedrun timing and split scripts for LiveSplit, featuring Raji: An Ancient Epic, PoP Apple II, and DOSBox-X IGT." />
+  <meta property="og:description" content="Automated speedrun timing and split scripts for LiveSplit, featuring Raji: An Ancient Epic, the Prince of Persia series, Cell Machine, and DOSBox-X IGT." />
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/54983451?v=4" />
 
   <!-- Fonts & Stylesheet -->
@@ -52,10 +52,10 @@
     <header class="project-hero">
       <div class="hero-tag-badge">LiveSplit Scripting</div>
       <h1 class="hero-title">LiveSplit <span class="highlight">Auto Splitters</span> (ASLs)</h1>
-      <p class="hero-tagline">Automated timers, memory watchdogs, and frame-accurate split triggers for speedrunners</p>
+      <p class="hero-tagline">Automatic start, split, reset and in-game timing for speedrunners</p>
 
       <p class="hero-summary">
-        A collection of custom <strong>Auto Splitter (.asl)</strong> scripts developed for LiveSplit. By directly scanning target process memory, game engines (Unreal, Unity), and emulators (AppleWin, DOSBox-X), these scripts eliminate human error, provide sub-frame split accuracy, and calculate precise In-Game Time (IGT).
+        A collection of <strong>Auto Splitter (.asl)</strong> scripts for LiveSplit. They read game memory to run the timer for you: starting, splitting and resetting, or showing In-Game Time (IGT).
       </p>
 
       <div class="hero-cta-group">
@@ -85,13 +85,13 @@
 
       <!-- Script Tabs -->
       <div class="script-tabs-bar" role="tablist">
-        <button class="script-tab active" data-script="raji" role="tab" aria-selected="true">
+        <button class="script-tab active" data-script="pop" role="tab" aria-selected="true">
+          <span class="tab-icon"><i class="fa-solid fa-crown"></i></span>
+          <span>Prince of Persia Series</span>
+        </button>
+        <button class="script-tab" data-script="raji" role="tab" aria-selected="false">
           <span class="tab-icon"><i class="fa-solid fa-shield-halved"></i></span>
           <span>Raji: An Ancient Epic</span>
-        </button>
-        <button class="script-tab" data-script="pop-apple" role="tab" aria-selected="false">
-          <span class="tab-icon"><i class="fa-solid fa-apple-whole"></i></span>
-          <span>PoP (Apple II / AppleWin)</span>
         </button>
         <button class="script-tab" data-script="cell-machine" role="tab" aria-selected="false">
           <span class="tab-icon"><i class="fa-solid fa-puzzle-piece"></i></span>
@@ -106,97 +106,79 @@
       <!-- Tab Content Area -->
       <div class="script-detail-container" id="scriptContent">
 
-        <!-- Raji Panel -->
-        <div class="script-panel active" id="panel-raji">
+        <!-- PoP Series Panel -->
+        <div class="script-panel active" id="panel-pop">
           <div class="panel-header">
             <div>
-              <div class="panel-badge">Unreal Engine &middot; Comprehensive Category Logic</div>
+              <div class="panel-badge">Community Repository</div>
+              <h3 class="panel-title">Prince of Persia Series</h3>
+              <p class="panel-file">Repository: <code>PoPRuns/PoP.AutoSplitters</code></p>
+            </div>
+            <div class="panel-actions">
+              <a href="https://github.com/PoPRuns/PoP.AutoSplitters" target="_blank" rel="noopener noreferrer" class="view-asl-btn">
+                View on GitHub
+              </a>
+            </div>
+          </div>
+
+          <div class="feature-bullets">
+            <h4>Supported Games</h4>
+            <table class="game-table">
+              <thead>
+                <tr><th>Game</th><th>Features</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Prince of Persia</td><td>Start, Split, Reset, IGT</td></tr>
+                <tr><td>Prince of Persia (Apple II)</td><td>Start, Split, Reset, IGT</td></tr>
+                <tr><td>Prince of Persia (SNES)</td><td>Start, Split, Reset</td></tr>
+                <tr><td>Prince of Persia 2</td><td>Start, Split, Reset, IGT</td></tr>
+                <tr><td>Prince of Persia 3D</td><td>Start, Split, Reset, Load Removal</td></tr>
+                <tr><td>Prince of Persia: Arabian Nights</td><td>Start, Split</td></tr>
+                <tr><td>Prince of Persia: The Sands of Time</td><td>Start, Split, Reset</td></tr>
+                <tr><td>Prince of Persia: Warrior Within</td><td>Start, Split, Reset</td></tr>
+                <tr><td>Prince of Persia: The Two Thrones</td><td>Start, Split, Reset</td></tr>
+                <tr><td>Battles of Prince of Persia</td><td>Start, Split, IGT</td></tr>
+                <tr><td>Prince of Persia 2008</td><td>Start, Split, Reset</td></tr>
+                <tr><td>Prince of Persia: The Fallen King</td><td>Start, Split, IGT</td></tr>
+                <tr><td>Prince of Persia: The Forgotten Sands</td><td>Start, Split, Reset, Load Removal</td></tr>
+                <tr><td>Prince of Persia: The Forgotten Sands (DS)</td><td>Start, Split, IGT</td></tr>
+                <tr><td>Prince of Persia: The Lost Crown</td><td>Start, Split, IGT</td></tr>
+                <tr><td>The Rogue Prince of Persia</td><td>Start, Split, Reset, IGT</td></tr>
+                <tr><td>Multi-Prince of Persia-Runs</td><td>Start, Split, Reset, Load Removal / IGT</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Raji Panel -->
+        <div class="script-panel" id="panel-raji">
+          <div class="panel-header">
+            <div>
+              <div class="panel-badge">Unreal Engine 4 &middot; Checkpoint Splitter</div>
               <h3 class="panel-title">Raji: An Ancient Epic</h3>
               <p class="panel-file">File: <code>raji.asl</code></p>
             </div>
             <div class="panel-actions">
-              <button class="copy-url-btn" data-url="https://raw.githubusercontent.com/GMPranav/ASLs/main/raji.asl">
-                Copy Raw LiveSplit URL
-              </button>
-              <a href="https://raw.githubusercontent.com/GMPranav/ASLs/main/raji.asl" download="raji.asl" class="download-asl-btn">
-                Download .asl
+              <a href="https://github.com/GMPranav/ASLs/blob/main/raji.asl" target="_blank" rel="noopener noreferrer" class="view-asl-btn">
+                View on GitHub
               </a>
             </div>
           </div>
 
           <div class="meta-pills-row">
-            <span class="meta-pill"><strong>Categories:</strong> Any% NMG, All Orbs NMG</span>
-            <span class="meta-pill"><strong>Engine:</strong> Unreal Engine 4</span>
-            <span class="meta-pill"><strong>Triggers:</strong> Splits, Cutscenes, Orbs</span>
+            <span class="meta-pill"><strong>Triggers:</strong> Start, Split, Reset</span>
+            <span class="meta-pill"><strong>Timing:</strong> Real Time</span>
+            <span class="meta-pill"><strong>Split Options:</strong> 199 checkpoints in 6 chapters</span>
           </div>
 
           <div class="feature-bullets">
             <h4>Features &amp; Implementation Details</h4>
             <ul>
-              <li><strong>Advanced Category Split Trees:</strong> Automatically splits on chapter completion, major boss encounters (Ghor, Rangda, Mahabalasura), and checkpoints.</li>
-              <li><strong>All Orbs NMG Support:</strong> Scans orb counter state in memory and fires individual subsplits when collecting orbs across ruins.</li>
-              <li><strong>Timer Setup Tip:</strong> In the current build, start is triggered manually. <em>Pro-tip:</em> Bind the same key for starting LiveSplit and launching the game from the title screen menu for 0.00s alignment.</li>
+              <li><strong>Auto Start &amp; Reset:</strong> Starts when a new game begins in the Ruins and resets when you return to the main menu.</li>
+              <li><strong>Configurable Splits:</strong> Tick the checkpoints you want in the auto splitter settings. 8 are on by default: chapter starts, a few key milestones and the final boss.</li>
+              <li><strong>Split Once:</strong> Each checkpoint splits only once per run.</li>
+              <li><strong>Real Time:</strong> The script offers to switch LiveSplit to Real Time if another timing method is selected.</li>
             </ul>
-          </div>
-
-          <div class="code-preview-box">
-            <div class="code-header">
-              <span>Script Configuration Snippet</span>
-              <span class="code-lang">C# / ASL</span>
-            </div>
-            <pre><code>state("Raji-Win64-Shipping")
-{
-    // Auto-splitter scans player location, game state flags, and current orb counters
-    // Supports custom configuration checkboxes in LiveSplit settings menu
-}</code></pre>
-          </div>
-        </div>
-
-        <!-- PoP Apple II Panel -->
-        <div class="script-panel" id="panel-pop-apple">
-          <div class="panel-header">
-            <div>
-              <div class="panel-badge">AppleWin Emulator &middot; Exact 12 FPS Frame-Clock IGT</div>
-              <h3 class="panel-title">Prince of Persia (Apple II)</h3>
-              <p class="panel-file">File: <code>PrinceOfPersiaApple][.asl</code></p>
-            </div>
-            <div class="panel-actions">
-              <button class="copy-url-btn" data-url="https://raw.githubusercontent.com/GMPranav/ASLs/main/PrinceOfPersiaApple%5D%5B.asl">
-                Copy Raw LiveSplit URL
-              </button>
-              <a href="https://raw.githubusercontent.com/GMPranav/ASLs/main/PrinceOfPersiaApple%5D%5B.asl" download="PrinceOfPersiaApple][.asl" class="download-asl-btn">
-                Download .asl
-              </a>
-            </div>
-          </div>
-
-          <div class="meta-pills-row">
-            <span class="meta-pill"><strong>Platform:</strong> AppleWin 1.30.3.0</span>
-            <span class="meta-pill"><strong>Timing:</strong> Frame-accurate IGT (<code>Ticks / 12.0</code>)</span>
-            <span class="meta-pill"><strong>End Trigger:</strong> Princess Room (<code>0xFF</code>)</span>
-          </div>
-
-          <div class="feature-bullets">
-            <h4>Features &amp; Implementation Details</h4>
-            <ul>
-              <li><strong>Automated Start:</strong> Automatically starts the timer the exact tick Level 1 begins (<code>current.Level == 1 && current.Ticks == 0</code>).</li>
-              <li><strong>True 12 Hz Apple II Clock:</strong> Reads emulator frame ticks directly from memory and converts to accurate Game Time: <code>current.Ticks / 12.0</code>.</li>
-              <li><strong>Precise Splits:</strong> Fires split triggers immediately when Prince exits level doors (levels 1 through 13) and when Level 14 EndGame byte turns to <code>0xFF</code>.</li>
-              <li><strong>Auto-Reset:</strong> Detects menu resets via memory flags <code>Reset1</code>, <code>Reset2</code>, and <code>Reset3</code>.</li>
-            </ul>
-          </div>
-
-          <div class="code-preview-box">
-            <div class="code-header">
-              <span>AppleWin Memory State Block</span>
-              <span class="code-lang">ASL</span>
-            </div>
-            <pre><code>state("AppleWin")
-{
-    byte Level   : "AppleWin.exe", 0x1F5498, 0x031C; // Level 1-14 changes
-    ushort Ticks : "AppleWin.exe", 0x1F5498, 0x0306; // Ticks one per frame
-    byte EndGame : "AppleWin.exe", 0x1F5498, 0xE14A; // 255 at Princess room
-}</code></pre>
           </div>
         </div>
 
@@ -204,51 +186,33 @@
         <div class="script-panel" id="panel-cell-machine">
           <div class="panel-header">
             <div>
-              <div class="panel-badge">Unity Engine &middot; asl-help Integration</div>
+              <div class="panel-badge">Unity Engine &middot; Mono Memory Reading</div>
               <h3 class="panel-title">Cell Machine / Game Inside a Game</h3>
               <p class="panel-file">Files: <code>cell.asl</code> &amp; <code>game_inside_a_game.asl</code></p>
             </div>
             <div class="panel-actions">
-              <button class="copy-url-btn" data-url="https://raw.githubusercontent.com/GMPranav/ASLs/main/cell.asl">
-                Copy cell.asl URL
-              </button>
-              <button class="copy-url-btn" data-url="https://raw.githubusercontent.com/GMPranav/ASLs/main/game_inside_a_game.asl">
-                Copy game_inside_a_game.asl URL
-              </button>
-              <a href="https://raw.githubusercontent.com/GMPranav/ASLs/main/cell.asl" download="cell.asl" class="download-asl-btn">
-                Download cell.asl
+              <a href="https://github.com/GMPranav/ASLs/blob/main/cell.asl" target="_blank" rel="noopener noreferrer" class="view-asl-btn">
+                View cell.asl on GitHub
               </a>
-              <a href="https://raw.githubusercontent.com/GMPranav/ASLs/main/game_inside_a_game.asl" download="game_inside_a_game.asl" class="download-asl-btn">
-                Download game_inside_a_game.asl
+              <a href="https://github.com/GMPranav/ASLs/blob/main/game_inside_a_game.asl" target="_blank" rel="noopener noreferrer" class="view-asl-btn">
+                View game_inside_a_game.asl on GitHub
               </a>
             </div>
           </div>
 
           <div class="meta-pills-row">
-            <span class="meta-pill"><strong>Engine:</strong> Unity Mono</span>
-            <span class="meta-pill"><strong>Dependency:</strong> Components/asl-help</span>
-            <span class="meta-pill"><strong>Triggers:</strong> Auto Start &amp; Level Victory Splits</span>
+            <span class="meta-pill"><strong>Engine:</strong> Unity (Mono)</span>
+            <span class="meta-pill"><strong>Timing:</strong> RTA</span>
+            <span class="meta-pill"><strong>Triggers:</strong> Start &amp; Level Splits</span>
           </div>
 
           <div class="feature-bullets">
             <h4>Features &amp; Implementation Details</h4>
             <ul>
-              <li><strong>Unity Scene Hook:</strong> Hooks Unity's <code>SceneManager</code> and monitors transition from <code>Title</code> to <code>Game</code> to auto-start.</li>
-              <li><strong>Grid Victory Detection:</strong> Reads <code>GridManager.levelWon</code> and <code>GameData.level</code> to split each time a cell puzzle is solved.</li>
-              <li><strong>Game Inside a Game:</strong> Companion script (<code>game_inside_a_game.asl</code>) included for nested in-game puzzle speedruns.</li>
-              <li><strong>Startup Note:</strong> On a fresh game launch, load into a level first once so Mono classes populate in memory, then return to the main menu before starting your speedrun attempt.</li>
+              <li><strong>Auto Start:</strong> Starts the timer when you leave the title screen for the game.</li>
+              <li><strong>Level Splits:</strong> Splits once for each level you complete.</li>
+              <li><strong>Two Games:</strong> <code>cell.asl</code> is for Cell Machine and <code>game_inside_a_game.asl</code> is for Game Inside a Game.</li>
             </ul>
-          </div>
-
-          <div class="code-preview-box">
-            <div class="code-header">
-              <span>Mono Hook &amp; Level Split</span>
-              <span class="code-lang">ASL</span>
-            </div>
-            <pre><code>split
-{
-    return !old.levelWon && current.levelWon && vars.CompletedLevels.Add(current.level);
-}</code></pre>
           </div>
         </div>
 
@@ -256,47 +220,30 @@
         <div class="script-panel" id="panel-dosbox">
           <div class="panel-header">
             <div>
-              <div class="panel-badge">DOSBox-X 0.83.8 &middot; Savestate Practice &amp; Strat Timing</div>
+              <div class="panel-badge">DOSBox-X 0.83.8 &middot; Prince of Persia IGT</div>
               <h3 class="panel-title">DOSBox-X 0.83.8 IGT</h3>
               <p class="panel-file">File: <code>DOSBox_0.83.8_IGT.asl</code></p>
             </div>
             <div class="panel-actions">
-              <button class="copy-url-btn" data-url="https://raw.githubusercontent.com/GMPranav/ASLs/main/DOSBox_0.83.8_IGT.asl">
-                Copy Raw LiveSplit URL
-              </button>
-              <a href="https://raw.githubusercontent.com/GMPranav/ASLs/main/DOSBox_0.83.8_IGT.asl" download="DOSBox_0.83.8_IGT.asl" class="download-asl-btn">
-                Download .asl
+              <a href="https://github.com/GMPranav/ASLs/blob/main/DOSBox_0.83.8_IGT.asl" target="_blank" rel="noopener noreferrer" class="view-asl-btn">
+                View on GitHub
               </a>
             </div>
           </div>
 
           <div class="meta-pills-row">
             <span class="meta-pill"><strong>Platform:</strong> DOSBox-X 0.83.8</span>
-            <span class="meta-pill"><strong>Target:</strong> Classic DOS In-Game Timer</span>
-            <span class="meta-pill"><strong>Use Case:</strong> Savestate Practice &amp; Route Optimization</span>
+            <span class="meta-pill"><strong>Timing:</strong> In-Game Time</span>
+            <span class="meta-pill"><strong>Use Case:</strong> Timing strats with savestates</span>
           </div>
 
           <div class="feature-bullets">
             <h4>Features &amp; Implementation Details</h4>
             <ul>
-              <li><strong>Practice in True IGT:</strong> Because standard DOSBox does not support savestates, DOSBox-X is preferred for practice. This script reads the game's remaining minutes and frame seconds directly from DOSBox-X memory.</li>
-              <li><strong>Frame-Accurate Conversion:</strong> Accurately calculates elapsed game frames <code>((60 * 720) - adjustedFramesLeft) / 12.0</code> into seconds.</li>
-              <li><strong>Strat Comparisons:</strong> Compare room strats and tricks in exact game time down to the tick!</li>
+              <li><strong>In-Game Time:</strong> Converts the game's remaining minutes and frames into elapsed time at 12 frames per second.</li>
+              <li><strong>Manual Start:</strong> The script does not start, split or reset the timer. Start it yourself, preferably after launching the game.</li>
+              <li><strong>Strat Practice:</strong> DOSBox-X has savestates, so you can retry a room and compare strats in the game's own time.</li>
             </ul>
-          </div>
-
-          <div class="code-preview-box">
-            <div class="code-header">
-              <span>DOS Timer Math</span>
-              <span class="code-lang">ASL</span>
-            </div>
-            <pre><code>gameTime
-{
-    int minutesLeft = current.MinutesLeft - 1;
-    int totalFramesLeft = (minutesLeft * 720) + current.FrameSeconds;
-    int elapsedFrames = 60 * 720 - totalFramesLeft;
-    return TimeSpan.FromSeconds(elapsedFrames / 12.0);
-}</code></pre>
           </div>
         </div>
 
@@ -310,36 +257,63 @@
         <h2 class="section-title">How to Install in LiveSplit</h2>
       </div>
 
-      <div class="guide-steps-grid">
-        <div class="guide-step">
-          <div class="step-badge">Step 1</div>
-          <h4>Download the Script</h4>
-          <p>Download the desired <code>.asl</code> file from above or copy the raw URL from the repository.</p>
-        </div>
+      <div class="guide-block" data-tabs="raji pop cell-machine">
+        <h3 class="guide-subheading">Prince of Persia Series</h3>
+        <p class="guide-intro">Listed in LiveSplit's auto splitter index, so there is nothing to download. Turn it on from the splits editor.</p>
+        <div class="guide-steps-grid">
+          <div class="guide-step">
+            <div class="step-badge">Step 1</div>
+            <h4>Open Your Splits</h4>
+            <p>In LiveSplit, right-click anywhere &rarr; <strong>Open Splits</strong> &rarr; <strong>From File...</strong> and choose your splits for the game.</p>
+          </div>
 
-        <div class="guide-step">
-          <div class="step-badge">Step 2</div>
-          <h4>Open Layout Editor</h4>
-          <p>In LiveSplit, right-click anywhere &rarr; click <strong>Edit Layout...</strong> &rarr; click the <strong>+</strong> button &rarr; <strong>Control</strong> &rarr; <strong>Scriptable Auto Splitter</strong>.</p>
-        </div>
+          <div class="guide-step">
+            <div class="step-badge">Step 2</div>
+            <h4>Edit Splits</h4>
+            <p>Right-click anywhere &rarr; <strong>Edit Splits...</strong> and make sure <strong>Game Name</strong> matches the game you are running.</p>
+          </div>
 
-        <div class="guide-step">
-          <div class="step-badge">Step 3</div>
-          <h4>Point to Script</h4>
-          <p>Double-click <strong>Scriptable Auto Splitter</strong> in your layout list, click <strong>Browse...</strong> and select your downloaded <code>.asl</code> file.</p>
+          <div class="guide-step">
+            <div class="step-badge">Step 3</div>
+            <h4>Activate</h4>
+            <p>Click the <strong>Activate</strong> button underneath the <strong>Attempts</strong> box.</p>
+          </div>
         </div>
+      </div>
+      <div class="guide-block" data-tabs="dosbox" hidden>
+        <h3 class="guide-subheading">DOSBox-X 0.83.8 IGT</h3>
+        <p class="guide-intro">This script is not in LiveSplit's index, so add it to your layout manually.</p>
+        <div class="guide-steps-grid">
+          <div class="guide-step">
+            <div class="step-badge">Step 1</div>
+            <h4>Download the Script</h4>
+            <p>Click <strong>View on GitHub</strong> above, then use the <strong>Download raw file</strong> button to save <code>DOSBox_0.83.8_IGT.asl</code>.</p>
+          </div>
 
-        <div class="guide-step">
-          <div class="step-badge">Step 4</div>
-          <h4>Compare Against Game Time</h4>
-          <p>Right-click LiveSplit &rarr; <strong>Compare Against</strong> &rarr; choose <strong>Game Time</strong> if the script provides IGT (e.g. PoP Apple II or DOSBox-X).</p>
+          <div class="guide-step">
+            <div class="step-badge">Step 2</div>
+            <h4>Open Layout Editor</h4>
+            <p>In LiveSplit, right-click anywhere &rarr; click <strong>Edit Layout...</strong> &rarr; click the <strong>+</strong> button &rarr; <strong>Control</strong> &rarr; <strong>Scriptable Auto Splitter</strong>.</p>
+          </div>
+
+          <div class="guide-step">
+            <div class="step-badge">Step 3</div>
+            <h4>Point to Script</h4>
+            <p>Double-click <strong>Scriptable Auto Splitter</strong> in your layout list, click <strong>Browse...</strong> and select your downloaded <code>.asl</code> file.</p>
+          </div>
+
+          <div class="guide-step">
+            <div class="step-badge">Step 4</div>
+            <h4>Compare Against Game Time</h4>
+            <p>Right-click LiveSplit &rarr; <strong>Compare Against</strong> &rarr; choose <strong>Game Time</strong>.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Support Section -->
     <section class="section">
-      <div class="support-card">
+      <div class="support-card" data-tabs="raji cell-machine dosbox" hidden>
         <h3>Have a bug or need a custom split?</h3>
         <p>If you encounter an issue or want custom category split conditions added, reach out on Discord or open an issue on GitHub:</p>
         <div class="contact-links">
@@ -349,6 +323,15 @@
           <div class="discord-tag">
             Discord: <code>@gmp_</code>
           </div>
+        </div>
+      </div>
+      <div class="support-card" data-tabs="pop">
+        <h3>Have a bug or request for a Prince of Persia splitter?</h3>
+        <p>These splitters are maintained by the community. Join the Prince of Persia Speedrunning Discord and post in <code>#tools-and-modding</code>:</p>
+        <div class="contact-links">
+          <a href="https://discord.com/invite/0Ss0agDWPoiSvr3E" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            PoP Speedrunning Discord
+          </a>
         </div>
       </div>
     </section>
@@ -385,25 +368,14 @@
         if (targetPanel) {
           targetPanel.classList.add("active");
         }
-      });
-    });
 
-    // Copy URL to clipboard
-    document.querySelectorAll(".copy-url-btn").forEach(btn => {
-      btn.addEventListener("click", async () => {
-        const url = btn.getAttribute("data-url");
-        try {
-          await navigator.clipboard.writeText(url);
-          const originalText = btn.textContent;
-          btn.textContent = "Copied to Clipboard!";
-          btn.style.borderColor = "var(--sand-bright)";
-          setTimeout(() => {
-            btn.textContent = originalText;
-            btn.style.borderColor = "";
-          }, 2000);
-        } catch (err) {
-          prompt("Copy this URL:", url);
-        }
+        // Show the install steps and contact card for the selected script
+        document.querySelectorAll("[data-tabs]").forEach(block => {
+          block.hidden = !block.dataset.tabs.split(" ").includes(scriptId);
+          if (!block.hidden && block.classList.contains("guide-block")) {
+            block.querySelector(".guide-subheading").textContent = tab.textContent.trim();
+          }
+        });
       });
     });
   </script>

@@ -166,12 +166,12 @@
       featured: true,
       featuredNav: false,
       icon: "fa-solid fa-bolt",
-      shortDesc: "Raji, AppleWin, DOSBox-X IGT",
+      shortDesc: "Raji, Prince of Persia, DOSBox-X IGT",
       description: "Collection of LiveSplit auto-splitter scripts (.asl) with memory scanning and automatic start, split, reset based on game state.",
       actionText: "Browse ASL Scripts",
       tags: [
         "livesplit", "asl", "auto splitter", "speedrun", "raji", "cell machine",
-        "game inside a game", "applewin", "dosbox-x", "igt", "timing", "timer", "c#"
+        "game inside a game", "prince of persia", "dosbox-x", "igt", "timing", "timer", "c#"
       ],
       sitemap: { changefreq: "monthly", priority: "0.8" }
     },
