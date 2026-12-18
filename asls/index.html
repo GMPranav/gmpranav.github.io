@@ -11,15 +11,15 @@
 
   <!-- Primary Meta Tags -->
   <meta name="title" content="LiveSplit Auto Splitters (ASLs) | GMP" />
-  <meta name="description" content="Collection of LiveSplit Auto Splitter (.asl) scripts by GMP for Raji: An Ancient Epic, the Prince of Persia series, Cell Machine, Game Inside a Game, and DOSBox-X IGT." />
-  <meta name="keywords" content="LiveSplit, ASL, Auto Splitter, Speedrunning, Raji An Ancient Epic, Prince of Persia, Cell Machine, Game Inside a Game, DOSBox-X IGT, GMP" />
+  <meta name="description" content="Collection of LiveSplit Auto Splitter (.asl) scripts by GMP for Raji: An Ancient Epic, the Prince of Persia series, Well Dweller, Cell Machine, Game Inside a Game, and DOSBox-X IGT." />
+  <meta name="keywords" content="LiveSplit, ASL, Auto Splitter, Speedrunning, Raji An Ancient Epic, Prince of Persia, Well Dweller, Cell Machine, Game Inside a Game, DOSBox-X IGT, GMP" />
   <meta name="author" content="GMP" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://gmpranav.github.io/asls/" />
   <meta property="og:title" content="LiveSplit Auto Splitters (ASLs) | GMP" />
-  <meta property="og:description" content="Automated speedrun timing and split scripts for LiveSplit, featuring Raji: An Ancient Epic, the Prince of Persia series, Cell Machine, and DOSBox-X IGT." />
+  <meta property="og:description" content="Automated speedrun timing and split scripts for LiveSplit, featuring Raji: An Ancient Epic, the Prince of Persia series, Well Dweller, Cell Machine, and DOSBox-X IGT." />
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/54983451?v=4" />
 
   <!-- Fonts & Stylesheet -->
@@ -92,6 +92,10 @@
         <button class="script-tab" data-script="raji" role="tab" aria-selected="false">
           <span class="tab-icon"><i class="fa-solid fa-shield-halved"></i></span>
           <span>Raji: An Ancient Epic</span>
+        </button>
+        <button class="script-tab" data-script="well-dweller" role="tab" aria-selected="false">
+          <span class="tab-icon"><i class="fa-solid fa-droplet"></i></span>
+          <span>Well Dweller</span>
         </button>
         <button class="script-tab" data-script="cell-machine" role="tab" aria-selected="false">
           <span class="tab-icon"><i class="fa-solid fa-puzzle-piece"></i></span>
@@ -182,6 +186,43 @@
           </div>
         </div>
 
+        <!-- Well Dweller Panel -->
+        <div class="script-panel" id="panel-well-dweller">
+          <div class="panel-header">
+            <div>
+              <div class="panel-badge">GameMaker &middot; Memory Reading</div>
+              <h3 class="panel-title">Well Dweller</h3>
+              <p class="panel-file">Files: <code>Well_Dweller.asl</code> &amp; <code>Well_Dweller_Settings.xml</code></p>
+            </div>
+            <div class="panel-actions">
+              <a href="https://github.com/GMPranav/ASLs/blob/main/Well_Dweller.asl" target="_blank" rel="noopener noreferrer" class="view-asl-btn">
+                View Well_Dweller.asl on GitHub
+              </a>
+              <a href="https://github.com/GMPranav/ASLs/blob/main/Settings/Well_Dweller_Settings.xml" target="_blank" rel="noopener noreferrer" class="view-asl-btn">
+                View settings XML on GitHub
+              </a>
+            </div>
+          </div>
+
+          <div class="meta-pills-row">
+            <span class="meta-pill"><strong>Triggers:</strong> Start &amp; Split</span>
+            <span class="meta-pill"><strong>Timing:</strong> Real Time</span>
+            <span class="meta-pill"><strong>Game Versions:</strong> 9.14.2026 &amp; 9.30.2026</span>
+            <span class="meta-pill"><strong>Split Options:</strong> 314 splits in 17 groups</span>
+          </div>
+
+          <div class="feature-bullets">
+            <h4>Features &amp; Implementation Details</h4>
+            <ul>
+              <li><strong>Auto Start:</strong> Starts the timer when you pick a difficulty for a new game. Loading a save does not start it.</li>
+              <li><strong>Configurable Splits:</strong> Feathers, abilities, locations, bosses, gates, items, story events, collectibles, arenas, 100% completion and more.</li>
+              <li><strong>Defaults:</strong> Golden feathers, abilities, defeating the Queen and rescuing Egbert are on.</li>
+              <li><strong>Custom Splits:</strong> Add your own in the XML to watch a game variable, a persistent flag or a room.</li>
+              <li><strong>Credits:</strong> Created by 7eraser7 and GMP.</li>
+            </ul>
+          </div>
+        </div>
+
         <!-- Cell Machine Panel -->
         <div class="script-panel" id="panel-cell-machine">
           <div class="panel-header">
@@ -257,7 +298,7 @@
         <h2 class="section-title">How to Install in LiveSplit</h2>
       </div>
 
-      <div class="guide-block" data-tabs="raji pop cell-machine">
+      <div class="guide-block" data-tabs="raji pop well-dweller cell-machine">
         <h3 class="guide-subheading">Prince of Persia Series</h3>
         <p class="guide-intro">Listed in LiveSplit's auto splitter index, so there is nothing to download. Turn it on from the splits editor.</p>
         <div class="guide-steps-grid">
@@ -313,7 +354,7 @@
 
     <!-- Support Section -->
     <section class="section">
-      <div class="support-card" data-tabs="raji cell-machine dosbox" hidden>
+      <div class="support-card" data-tabs="raji well-dweller cell-machine dosbox" hidden>
         <h3>Have a bug or need a custom split?</h3>
         <p>If you encounter an issue or want custom category split conditions added, reach out on Discord or open an issue on GitHub:</p>
         <div class="contact-links">

@@ -170,7 +170,7 @@
       description: "Collection of LiveSplit auto-splitter scripts (.asl) with memory scanning and automatic start, split, reset based on game state.",
       actionText: "Browse ASL Scripts",
       tags: [
-        "livesplit", "asl", "auto splitter", "speedrun", "raji", "cell machine",
+        "livesplit", "asl", "auto splitter", "speedrun", "raji", "well dweller", "cell machine",
         "game inside a game", "prince of persia", "dosbox-x", "igt", "timing", "timer", "c#"
       ],
       sitemap: { changefreq: "monthly", priority: "0.8" }
